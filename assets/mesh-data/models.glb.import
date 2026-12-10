@@ -76,6 +76,51 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/pawn/dino-pawn-handr.res",
 "save_to_file/path": "uid://q57khmg6o7ye"
+},
+"models_Cube_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/enemy-pawns/evil-piece-3.res",
+"save_to_file/path": "uid://obe1ypbp145x"
+},
+"models_Cube_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/enemy-pawns/evil-piece-1.res",
+"save_to_file/path": "uid://dgjhiuswha7gu"
+},
+"models_Cube_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/enemy-pawns/evil-piece-2.res",
+"save_to_file/path": "uid://ygunvlrc4uxr"
+},
+"models_Cube_008": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/enemy-pawns/evil-piece-5.res",
+"save_to_file/path": "uid://dd23emt4pbnsw"
+},
+"models_Cube_009": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/enemy-pawns/evil-piece-4.res",
+"save_to_file/path": "uid://bkecsilwndupt"
 }
 },
 "nodes": {

@@ -99,14 +99,14 @@ collision_mask = 4
 shape = SubResource("CylinderShape3D_nve5r")
 
 [node name="dino-pawn" parent="." unique_id=1984583548 instance=ExtResource("2_tvvt2")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 0, 0, 0)
 
 [node name="Skeleton3D" parent="dino-pawn/Armature" parent_id_path=PackedInt32Array(1984583548, 4024653) index="0" unique_id=1059537290]
 bones/1/rotation = Quaternion(0.10142024, 0, 2.2519817e-17, 0.99484366)
-bones/2/rotation = Quaternion(-0.06669587, -0.14729026, -0.052167222, 0.98546225)
-bones/3/position = Vector3(0.56707656, -0.2268619, 0.37484077)
+bones/2/rotation = Quaternion(-0.06636548, 0.17395717, 0.06161208, 0.9805807)
+bones/3/position = Vector3(0.5670765, 0.38879204, 0.3751868)
 bones/3/rotation = Quaternion(0.7071068, -1.14955384e-07, -1.0491258e-07, 0.7071068)
-bones/4/position = Vector3(-0.56707656, 0.33649835, 0.37515736)
+bones/4/position = Vector3(-0.5670766, -0.27915567, 0.37481135)
 bones/4/rotation = Quaternion(0.7071068, 1.186597e-07, 1.1833043e-07, 0.7071068)
 bones/5/rotation = Quaternion(-0.047332905, -1.340279e-08, 3.787745e-09, 0.99887925)
 bones/5/scale = Vector3(1, 0.99999994, 0.99999994)
@@ -114,10 +114,10 @@ bones/6/rotation = Quaternion(1.5133994e-09, 1.2665986e-07, 5.820726e-11, 1)
 bones/6/scale = Vector3(0.99999994, 1, 0.99999994)
 
 [node name="Arm_l" parent="dino-pawn/Armature/Skeleton3D" index="0" unique_id=409872121]
-transform = Transform3D(0.95116824, -0.28333932, -0.12246525, -0.14144446, -0.04744407, -0.98880863, 0.2743581, 0.95784545, -0.08520406, 0.4053955, 1.1630445, 0.69830906)
+transform = Transform3D(0.9318858, 0.33298028, 0.14392045, 0.16622476, -0.039333332, -0.9853031, -0.3224256, 0.9421131, -0.09200372, 0.59742504, 1.947944, 0.40941578)
 
 [node name="Arm_r" parent="dino-pawn/Armature/Skeleton3D" index="1" unique_id=1327768718]
-transform = Transform3D(0.95116836, -0.28333932, -0.122464634, -0.14144382, -0.047444075, -0.98880875, 0.27435815, 0.95784545, -0.085203886, -0.6044728, 1.8805043, 0.4354487)
+transform = Transform3D(0.93188566, 0.33298028, 0.14392105, 0.1662254, -0.03933333, -0.985303, -0.32242554, 0.9421131, -0.09200393, -0.3634695, 1.1013032, 0.7132883)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=429888533]
 root_node = NodePath("../dino-pawn")

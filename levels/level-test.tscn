@@ -968,7 +968,7 @@ offset_bottom = 23.0
 text = "Score : 0000"
 
 [node name="SpringArm3D" type="Node3D" parent="." unique_id=659635622]
-transform = Transform3D(0.15643449, -0.14598963, 0.9768394, 0, 0.9890159, 0.14780939, -0.98768836, -0.023122488, 0.15471618, -2.395, 3.68, -6.7616963)
+transform = Transform3D(0.6156615, -0.11647539, 0.7793551, 0, 0.9890159, 0.1478094, -0.7880107, -0.09100056, 0.608899, -2.395, 3.68, -6.7616963)
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1704574841]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.935)

@@ -22,11 +22,21 @@ var scoob_mul : float = 1.0
 @onready var shadow: Node3D = $RayCast3D/Shadow
 
 @onready var animation_tree: AnimationTree = $AnimationTree
+var state_machine : AnimationNodeStateMachinePlayback
 
 var _t : float = 0.0
 var _time_score : float = 0.0
 
 var score : int = 0
+
+var _was_on_floor_last_frame : bool = false
+var crushing : bool = false
+
+func _ready() -> void:
+	if animation_tree.tree_root is AnimationNodeStateMachine:
+		state_machine = animation_tree["parameters/playback"]
+	
+	play_animation("Idle")
 
 func _physics_process(delta: float) -> void:
 	
@@ -34,6 +44,9 @@ func _physics_process(delta: float) -> void:
 	# make it I can slam down as the pawn when I'm moving down.
 	
 	if Input.is_action_pressed("jump"):
+		if not started:
+			play_animation("Jump")
+		
 		started = true
 		
 		if kill_area.has_overlapping_bodies() and not kill_area.get_overlapping_bodies().is_empty():
@@ -41,6 +54,8 @@ func _physics_process(delta: float) -> void:
 			var thing : = kill_area.get_overlapping_bodies()[0]
 			thing.die()
 			
+			crushing = true
+			play_animation("Crush")
 			
 			global_position = thing.global_position
 	
@@ -49,8 +64,17 @@ func _physics_process(delta: float) -> void:
 		velocity.z -= 40.0 * scoob * delta
 	
 	if is_on_floor():
+		
+		if not _was_on_floor_last_frame:
+			if crushing:
+				crushing = false
+			else:
+				play_animation("Land")
+		
+		_was_on_floor_last_frame = true
 		coyote = 0.5
 	else:
+		_was_on_floor_last_frame = false
 		coyote = maxf(coyote - delta, 0.0)
 	
 	if Input.is_action_just_pressed("jump"):
@@ -126,3 +150,22 @@ func apply_friction (force : Vector3, friction_value : float, delta : float) -> 
 	force.z *= friction
 	
 	return force
+
+func play_animation (anim_name : StringName,
+		sm : AnimationNodeStateMachinePlayback = state_machine, save_current : = true) -> void:
+	
+	if not is_instance_valid(state_machine):
+		if not is_node_ready():
+			await ready
+	
+	if anim_name.begins_with("@"):
+		sm.start(anim_name.replace("@",""))
+		
+	else:
+		sm.travel(anim_name)
+
+func stop_animation (sm : AnimationNodeStateMachinePlayback = state_machine) -> void:
+	sm.stop()
+
+func get_animation () -> StringName:
+	return state_machine.get_current_node()

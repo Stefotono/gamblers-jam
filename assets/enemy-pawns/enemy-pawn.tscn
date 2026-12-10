@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://c5y6lj25din0y"]
 
 [ext_resource type="Script" uid="uid://dccqg450h50qk" path="res://assets/enemy-pawns/enemy_pawn.gd" id="1_yqsbu"]
-[ext_resource type="ArrayMesh" uid="uid://bffe1icj46msu" path="res://assets/enemy-pawns/evil-ass-pawn.res" id="2_l6oqr"]
+[ext_resource type="ArrayMesh" uid="uid://dxox2r7ructbd" path="res://assets/enemy-pawns/evil-ass-pawn.res" id="2_l6oqr"]
+[ext_resource type="ArrayMesh" uid="uid://fckdjchm3u1r" path="res://assets/enemy-pawns/evil-piece-1.res" id="3_ircii"]
+[ext_resource type="ArrayMesh" uid="uid://d1agwlg2v7txd" path="res://assets/enemy-pawns/evil-piece-2.res" id="4_nlmbr"]
+[ext_resource type="ArrayMesh" uid="uid://bd3deqrqtcqme" path="res://assets/enemy-pawns/evil-piece-3.res" id="5_afqj2"]
+[ext_resource type="ArrayMesh" uid="uid://b5jvln4qb6nxy" path="res://assets/enemy-pawns/evil-piece-4.res" id="6_fbgpx"]
+[ext_resource type="ArrayMesh" uid="uid://uimrbssljfax" path="res://assets/enemy-pawns/evil-piece-5.res" id="7_qpsi6"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_f8o3a"]
 radius = 1.0
@@ -19,6 +24,7 @@ shape = SubResource("SphereShape3D_f8o3a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=79630186]
 transform = Transform3D(0.4829629, 0, 0.1294095, 0, 0.5, 0, -0.1294095, 0, 0.4829629, 0, 0, 0)
+visible = false
 mesh = ExtResource("2_l6oqr")
 
 [node name="MurderArea" type="Area3D" parent="." unique_id=144336903]
@@ -27,3 +33,22 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MurderArea" unique_id=879131796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.75)
 shape = SubResource("BoxShape3D_sol08")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=263934851]
+transform = Transform3D(0.4829629, 0, 0.12940952, 0, 0.5, 0, -0.12940952, 0, 0.4829629, 0, 0, 0)
+
+[node name="EvilPiece1" type="MeshInstance3D" parent="Node3D" unique_id=1904016302]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+mesh = ExtResource("3_ircii")
+
+[node name="EvilPiece2" type="MeshInstance3D" parent="Node3D" unique_id=96526775]
+mesh = ExtResource("4_nlmbr")
+
+[node name="EvilPiece3" type="MeshInstance3D" parent="Node3D" unique_id=78437731]
+mesh = ExtResource("5_afqj2")
+
+[node name="EvilPiece4" type="MeshInstance3D" parent="Node3D" unique_id=1451902997]
+mesh = ExtResource("6_fbgpx")
+
+[node name="EvilPiece5" type="MeshInstance3D" parent="Node3D" unique_id=1634741036]
+mesh = ExtResource("7_qpsi6")
