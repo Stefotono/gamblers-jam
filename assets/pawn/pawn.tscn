@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d4h8wb542ys1x"]
+
+[ext_resource type="Script" uid="uid://cynwq1b1ioihd" path="res://assets/pawn/pawn.gd" id="1_gb3fy"]
+[ext_resource type="ArrayMesh" uid="uid://bjjpb7q6vy5xp" path="res://assets/pawn/dino-pawn.res" id="2_gb3fy"]
+[ext_resource type="ArrayMesh" uid="uid://bfd3fhtvxipa4" path="res://assets/pawn/dino-pawn-handl.res" id="3_gb3fy"]
+[ext_resource type="ArrayMesh" uid="uid://d3nnbfgvmgk3g" path="res://assets/pawn/dino-pawn-handr.res" id="4_4aesy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f8o3a"]
+height = 1.0
+
+[sub_resource type="Gradient" id="Gradient_bxps0"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.7079038, 0.8213059, 0.9312715)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.43137255, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6bwmd"]
+gradient = SubResource("Gradient_bxps0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aesy"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_6bwmd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gb3fy"]
+material = SubResource("StandardMaterial3D_4aesy")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nve5r"]
+radius = 2.0
+
+[node name="Node3D" type="CharacterBody3D" unique_id=900442980]
+script = ExtResource("1_gb3fy")
+jump_gravity = 15.0
+fall_gravity = 15.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1363819644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_f8o3a")
+
+[node name="Sprite3D" type="MeshInstance3D" parent="." unique_id=660187822]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+mesh = ExtResource("2_gb3fy")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1027056908]
+target_position = Vector3(0, -25, 0)
+
+[node name="Shadow" type="MeshInstance3D" parent="RayCast3D" unique_id=1326690410]
+top_level = true
+mesh = SubResource("PlaneMesh_gb3fy")
+
+[node name="KillArea" type="Area3D" parent="." unique_id=1247447425]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=913134270]
+shape = SubResource("CylinderShape3D_nve5r")
+
+[node name="HandLV" type="Node3D" parent="." unique_id=742249382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.90000004, -0.48158464)
+
+[node name="HandL" type="MeshInstance3D" parent="HandLV" unique_id=1552080598]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+mesh = ExtResource("3_gb3fy")
+
+[node name="HandRV" type="Node3D" parent="." unique_id=177355921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.90000004, -0.48158464)
+
+[node name="HandR" type="MeshInstance3D" parent="HandRV" unique_id=202360328]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+mesh = ExtResource("4_4aesy")
