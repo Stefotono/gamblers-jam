@@ -35,6 +35,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
+import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
@@ -75,6 +76,14 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/pawn/dino-pawn-handr.res",
 "save_to_file/path": "uid://q57khmg6o7ye"
+}
+},
+"nodes": {
+"PATH:Cube": {
+"import/skip_import": true
+},
+"PATH:Cube_004": {
+"import/skip_import": true
 }
 }
 }

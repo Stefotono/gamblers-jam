@@ -20,8 +20,8 @@ var scoob_mul : float = 1.0
 
 @onready var kill_area: Area3D = $KillArea
 @onready var shadow: Node3D = $RayCast3D/Shadow
-@onready var hand_l: MeshInstance3D = $HandLV/HandL
-@onready var hand_r: MeshInstance3D = $HandRV/HandR
+
+@onready var animation_tree: AnimationTree = $AnimationTree
 
 var _t : float = 0.0
 var _time_score : float = 0.0
@@ -84,8 +84,6 @@ func _process(delta: float) -> void:
 	score_label.text = "Score : " + "%0*d" % [5, score]
 	
 	shadow.global_position = $RayCast3D.get_collision_point() + Vector3(0,0.01,0)
-	hand_l.position.y = sin(deg_to_rad(_t)) * 0.2
-	hand_r.position.y = sin(-deg_to_rad(_t)) * 0.2
 
 
 ##  I WANT TO ADD IN BEING ABLE TO SMACH INTO THE FLOOR

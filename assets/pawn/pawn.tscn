@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://d4h8wb542ys1x"]
 
 [ext_resource type="Script" uid="uid://cynwq1b1ioihd" path="res://assets/pawn/pawn.gd" id="1_gb3fy"]
-[ext_resource type="ArrayMesh" uid="uid://bjjpb7q6vy5xp" path="res://assets/pawn/dino-pawn.res" id="2_gb3fy"]
-[ext_resource type="ArrayMesh" uid="uid://bfd3fhtvxipa4" path="res://assets/pawn/dino-pawn-handl.res" id="3_gb3fy"]
-[ext_resource type="ArrayMesh" uid="uid://d3nnbfgvmgk3g" path="res://assets/pawn/dino-pawn-handr.res" id="4_4aesy"]
+[ext_resource type="PackedScene" uid="uid://ncje7i8ihkph" path="res://assets/mesh-data/dino-pawn.glb" id="2_tvvt2"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_f8o3a"]
 height = 1.0
@@ -31,6 +29,53 @@ size = Vector2(1.5, 1.5)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_nve5r"]
 radius = 2.0
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tvvt2"]
+animation = &"Crush"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bxps0"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gb3fy"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4aesy"]
+animation = &"Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6bwmd"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i2xco"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5m7ev"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6bjy0"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cesca"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v7p7y"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xthkx"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_f8o3a"]
+states/Crush/node = SubResource("AnimationNodeAnimation_tvvt2")
+states/Crush/position = Vector2(688, 151)
+states/Idle/node = SubResource("AnimationNodeAnimation_bxps0")
+states/Idle/position = Vector2(317, 100)
+states/Jump/node = SubResource("AnimationNodeAnimation_gb3fy")
+states/Jump/position = Vector2(673, 19)
+states/Land/node = SubResource("AnimationNodeAnimation_4aesy")
+states/Land/position = Vector2(587, 94)
+states/Run/node = SubResource("AnimationNodeAnimation_6bwmd")
+states/Run/position = Vector2(456, 55)
+transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_i2xco"), "Run", "Jump", SubResource("AnimationNodeStateMachineTransition_5m7ev"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_6bjy0"), "Jump", "Crush", SubResource("AnimationNodeStateMachineTransition_cesca"), "Land", "Run", SubResource("AnimationNodeStateMachineTransition_v7p7y"), "Crush", "Run", SubResource("AnimationNodeStateMachineTransition_xthkx")]
+graph_offset = Vector2(63, -34)
+
 [node name="Node3D" type="CharacterBody3D" unique_id=900442980]
 script = ExtResource("1_gb3fy")
 jump_gravity = 15.0
@@ -39,10 +84,6 @@ fall_gravity = 15.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1363819644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_f8o3a")
-
-[node name="Sprite3D" type="MeshInstance3D" parent="." unique_id=660187822]
-transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
-mesh = ExtResource("2_gb3fy")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1027056908]
 target_position = Vector3(0, -25, 0)
@@ -57,16 +98,30 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=913134270]
 shape = SubResource("CylinderShape3D_nve5r")
 
-[node name="HandLV" type="Node3D" parent="." unique_id=742249382]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.90000004, -0.48158464)
+[node name="dino-pawn" parent="." unique_id=1984583548 instance=ExtResource("2_tvvt2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="HandL" type="MeshInstance3D" parent="HandLV" unique_id=1552080598]
-transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
-mesh = ExtResource("3_gb3fy")
+[node name="Skeleton3D" parent="dino-pawn/Armature" parent_id_path=PackedInt32Array(1984583548, 4024653) index="0" unique_id=1059537290]
+bones/1/rotation = Quaternion(0.10142024, 0, 2.2519817e-17, 0.99484366)
+bones/2/rotation = Quaternion(-0.06669587, -0.14729026, -0.052167222, 0.98546225)
+bones/3/position = Vector3(0.56707656, -0.2268619, 0.37484077)
+bones/3/rotation = Quaternion(0.7071068, -1.14955384e-07, -1.0491258e-07, 0.7071068)
+bones/4/position = Vector3(-0.56707656, 0.33649835, 0.37515736)
+bones/4/rotation = Quaternion(0.7071068, 1.186597e-07, 1.1833043e-07, 0.7071068)
+bones/5/rotation = Quaternion(-0.047332905, -1.340279e-08, 3.787745e-09, 0.99887925)
+bones/5/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/6/rotation = Quaternion(1.5133994e-09, 1.2665986e-07, 5.820726e-11, 1)
+bones/6/scale = Vector3(0.99999994, 1, 0.99999994)
 
-[node name="HandRV" type="Node3D" parent="." unique_id=177355921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.90000004, -0.48158464)
+[node name="Arm_l" parent="dino-pawn/Armature/Skeleton3D" index="0" unique_id=409872121]
+transform = Transform3D(0.95116824, -0.28333932, -0.12246525, -0.14144446, -0.04744407, -0.98880863, 0.2743581, 0.95784545, -0.08520406, 0.4053955, 1.1630445, 0.69830906)
 
-[node name="HandR" type="MeshInstance3D" parent="HandRV" unique_id=202360328]
-transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
-mesh = ExtResource("4_4aesy")
+[node name="Arm_r" parent="dino-pawn/Armature/Skeleton3D" index="1" unique_id=1327768718]
+transform = Transform3D(0.95116836, -0.28333932, -0.122464634, -0.14144382, -0.047444075, -0.98880875, 0.27435815, 0.95784545, -0.085203886, -0.6044728, 1.8805043, 0.4354487)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=429888533]
+root_node = NodePath("../dino-pawn")
+tree_root = SubResource("AnimationNodeStateMachine_f8o3a")
+anim_player = NodePath("../dino-pawn/AnimationPlayer")
+
+[editable path="dino-pawn"]
