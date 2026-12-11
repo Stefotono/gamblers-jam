@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dccqg450h50qk" path="res://assets/enemy-pawns/enemy_pawn.gd" id="1_yqsbu"]
 [ext_resource type="ArrayMesh" uid="uid://dxox2r7ructbd" path="res://assets/enemy-pawns/evil-ass-pawn.res" id="2_l6oqr"]
-[ext_resource type="ArrayMesh" uid="uid://fckdjchm3u1r" path="res://assets/enemy-pawns/evil-piece-1.res" id="3_ircii"]
+[ext_resource type="Script" uid="uid://cqxmkjmkyo4qg" path="res://assets/enemy-pawns/murder_area.gd" id="3_fbgpx"]
+[ext_resource type="ArrayMesh" uid="uid://dgjhiuswha7gu" path="res://assets/enemy-pawns/evil-piece-1.res" id="3_ircii"]
 [ext_resource type="Script" uid="uid://bo6r1utl4dfej" path="res://assets/enemy-pawns/explode.gd" id="3_nlmbr"]
-[ext_resource type="ArrayMesh" uid="uid://d1agwlg2v7txd" path="res://assets/enemy-pawns/evil-piece-2.res" id="4_nlmbr"]
-[ext_resource type="ArrayMesh" uid="uid://bd3deqrqtcqme" path="res://assets/enemy-pawns/evil-piece-3.res" id="5_afqj2"]
-[ext_resource type="ArrayMesh" uid="uid://b5jvln4qb6nxy" path="res://assets/enemy-pawns/evil-piece-4.res" id="6_fbgpx"]
-[ext_resource type="ArrayMesh" uid="uid://uimrbssljfax" path="res://assets/enemy-pawns/evil-piece-5.res" id="7_qpsi6"]
+[ext_resource type="ArrayMesh" uid="uid://ygunvlrc4uxr" path="res://assets/enemy-pawns/evil-piece-2.res" id="4_nlmbr"]
+[ext_resource type="ArrayMesh" uid="uid://obe1ypbp145x" path="res://assets/enemy-pawns/evil-piece-3.res" id="5_afqj2"]
+[ext_resource type="ArrayMesh" uid="uid://bkecsilwndupt" path="res://assets/enemy-pawns/evil-piece-4.res" id="6_fbgpx"]
+[ext_resource type="ArrayMesh" uid="uid://dd23emt4pbnsw" path="res://assets/enemy-pawns/evil-piece-5.res" id="7_qpsi6"]
 [ext_resource type="Texture2D" uid="uid://duk6kxtcx87g0" path="res://assets/enemy-pawns/smoke.png" id="9_afqj2"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_f8o3a"]
@@ -43,11 +44,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_f8o3a")
 
 [node name="Visual" type="MeshInstance3D" parent="." unique_id=79630186]
-transform = Transform3D(0.4829629, 0, 0.1294095, 0, 0.5, 0, -0.1294095, 0, 0.4829629, 0, 0, 0)
+transform = Transform3D(0.4829629, 0, 0.12940952, 0, 0.5, 0, -0.12940952, 0, 0.4829629, 0, 0, 0)
 mesh = ExtResource("2_l6oqr")
 
 [node name="MurderArea" type="Area3D" parent="." unique_id=144336903]
 collision_mask = 2
+script = ExtResource("3_fbgpx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MurderArea" unique_id=879131796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.75)

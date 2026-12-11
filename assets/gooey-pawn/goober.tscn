@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://xgge0dkihnji"]
+
+[ext_resource type="Script" uid="uid://c5wh8sdvmwois" path="res://assets/gooey-pawn/goober.gd" id="1_t32q2"]
+[ext_resource type="ArrayMesh" uid="uid://cf0gv1kh7qua" path="res://assets/gooey-pawn/gooey-pawn.res" id="2_vnvyk"]
+[ext_resource type="Script" uid="uid://cqxmkjmkyo4qg" path="res://assets/enemy-pawns/murder_area.gd" id="3_eyjdu"]
+[ext_resource type="Texture2D" uid="uid://duk6kxtcx87g0" path="res://assets/enemy-pawns/smoke.png" id="10_hqfav"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f8o3a"]
+radius = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sol08"]
+size = Vector3(5, 1, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nve5r"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.53333336)
+albedo_texture = ExtResource("10_hqfav")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_f8o3a"]
+material = SubResource("StandardMaterial3D_nve5r")
+
+[sub_resource type="Curve" id="Curve_mgwmg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.13655, 0.0, 0, 0]
+point_count = 2
+
+[node name="Goober" type="StaticBody3D" unique_id=437925233 groups=["enemies", "squishy"]]
+collision_layer = 4
+script = ExtResource("1_t32q2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=372307903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_f8o3a")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=79630186]
+transform = Transform3D(0.5, 0, -2.2351742e-08, 0, 0.5, 0, 2.2351742e-08, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("2_vnvyk")
+
+[node name="MurderArea" type="Area3D" parent="." unique_id=144336903]
+collision_mask = 2
+script = ExtResource("3_eyjdu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MurderArea" unique_id=879131796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.75)
+shape = SubResource("BoxShape3D_sol08")
+
+[node name="GPUParticles3D" type="CPUParticles3D" parent="." unique_id=1043245003]
+process_mode = 3
+emitting = false
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_f8o3a")
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_mgwmg")
+hue_variation_min = -0.38
+hue_variation_max = 0.66
+
+[node name="MAKES YOU BOUNCE WHEN YOU SMASH HIM" type="Node" parent="." unique_id=692396868]

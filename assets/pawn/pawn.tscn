@@ -29,10 +29,17 @@ material = SubResource("StandardMaterial3D_4aesy")
 size = Vector2(1.5, 1.5)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_nve5r"]
+height = 3.0
 radius = 2.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tvvt2"]
 animation = &"Crush"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i2xco"]
+animation = &"Die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5m7ev"]
+animation = &"FastFall"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bxps0"]
 animation = &"Idle"
@@ -64,9 +71,21 @@ xfade_time = 0.1
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gb3fy"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5jwxd"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bxhat"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1gq3b"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_f8o3a"]
 states/Crush/node = SubResource("AnimationNodeAnimation_tvvt2")
 states/Crush/position = Vector2(688, 151)
+states/Die/node = SubResource("AnimationNodeAnimation_i2xco")
+states/Die/position = Vector2(502, 202)
+states/FastFall/node = SubResource("AnimationNodeAnimation_5m7ev")
+states/FastFall/position = Vector2(789, 71)
 states/Idle/node = SubResource("AnimationNodeAnimation_bxps0")
 states/Idle/position = Vector2(317, 100)
 states/Jump/node = SubResource("AnimationNodeAnimation_gb3fy")
@@ -75,10 +94,11 @@ states/Land/node = SubResource("AnimationNodeAnimation_4aesy")
 states/Land/position = Vector2(587, 94)
 states/Run/node = SubResource("AnimationNodeAnimation_6bwmd")
 states/Run/position = Vector2(456, 55)
-transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_i2xco"), "Run", "Jump", SubResource("AnimationNodeStateMachineTransition_5m7ev"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_6bjy0"), "Jump", "Crush", SubResource("AnimationNodeStateMachineTransition_cesca"), "Land", "Run", SubResource("AnimationNodeStateMachineTransition_v7p7y"), "Crush", "Run", SubResource("AnimationNodeStateMachineTransition_xthkx")]
-graph_offset = Vector2(63, -34)
+transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_i2xco"), "Run", "Jump", SubResource("AnimationNodeStateMachineTransition_5m7ev"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_6bjy0"), "Jump", "Crush", SubResource("AnimationNodeStateMachineTransition_cesca"), "Land", "Run", SubResource("AnimationNodeStateMachineTransition_v7p7y"), "Crush", "Run", SubResource("AnimationNodeStateMachineTransition_xthkx"), "Die", "Idle", SubResource("AnimationNodeStateMachineTransition_gb3fy"), "FastFall", "Crush", SubResource("AnimationNodeStateMachineTransition_5jwxd"), "FastFall", "Land", SubResource("AnimationNodeStateMachineTransition_bxhat"), "Jump", "FastFall", SubResource("AnimationNodeStateMachineTransition_1gq3b")]
+graph_offset = Vector2(100, -16)
 
 [node name="Node3D" type="CharacterBody3D" unique_id=900442980]
+collision_layer = 3
 script = ExtResource("1_gb3fy")
 jump_gravity = 15.0
 fall_gravity = 15.0
@@ -98,6 +118,7 @@ mesh = SubResource("PlaneMesh_gb3fy")
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea" unique_id=913134270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("CylinderShape3D_nve5r")
 
 [node name="dino-pawn" parent="." unique_id=1984583548 instance=ExtResource("2_tvvt2")]

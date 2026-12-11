@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://uxndybfnbbqd"]
+
+[ext_resource type="Script" uid="uid://dccqg450h50qk" path="res://assets/enemy-pawns/enemy_pawn.gd" id="1_nvis4"]
+[ext_resource type="ArrayMesh" uid="uid://2bcn0df7sxg0" path="res://assets/enemy-horse/horse.res" id="2_nvis4"]
+[ext_resource type="Script" uid="uid://bo6r1utl4dfej" path="res://assets/enemy-pawns/explode.gd" id="3_0ls8c"]
+[ext_resource type="Script" uid="uid://cqxmkjmkyo4qg" path="res://assets/enemy-pawns/murder_area.gd" id="3_72ode"]
+[ext_resource type="ArrayMesh" uid="uid://dgjhiuswha7gu" path="res://assets/enemy-pawns/evil-piece-1.res" id="4_8k538"]
+[ext_resource type="ArrayMesh" uid="uid://ygunvlrc4uxr" path="res://assets/enemy-pawns/evil-piece-2.res" id="5_fdqyn"]
+[ext_resource type="ArrayMesh" uid="uid://obe1ypbp145x" path="res://assets/enemy-pawns/evil-piece-3.res" id="6_8e40k"]
+[ext_resource type="ArrayMesh" uid="uid://bkecsilwndupt" path="res://assets/enemy-pawns/evil-piece-4.res" id="7_f3kr8"]
+[ext_resource type="ArrayMesh" uid="uid://dd23emt4pbnsw" path="res://assets/enemy-pawns/evil-piece-5.res" id="8_t5dhy"]
+[ext_resource type="Texture2D" uid="uid://duk6kxtcx87g0" path="res://assets/enemy-pawns/smoke.png" id="9_3ycd0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f8o3a"]
+radius = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sol08"]
+size = Vector3(1.6, 1, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nve5r"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.53333336)
+albedo_texture = ExtResource("9_3ycd0")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_f8o3a"]
+material = SubResource("StandardMaterial3D_nve5r")
+
+[sub_resource type="Curve" id="Curve_mgwmg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.13655, 0.0, 0, 0]
+point_count = 2
+
+[node name="Node3D2" type="StaticBody3D" unique_id=437925233 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_nvis4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=372307903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_f8o3a")
+
+[node name="Visual" type="MeshInstance3D" parent="." unique_id=79630186]
+transform = Transform3D(0.48296297, 0, 0.12940952, 0.1294095, -2.1855694e-08, -0.4829629, 5.65667e-09, 0.50000006, -2.1110981e-08, 0, 0, -1)
+mesh = ExtResource("2_nvis4")
+
+[node name="MurderArea" type="Area3D" parent="." unique_id=144336903]
+collision_mask = 2
+script = ExtResource("3_72ode")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MurderArea" unique_id=879131796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+shape = SubResource("BoxShape3D_sol08")
+
+[node name="DieVisuals" type="Node3D" parent="." unique_id=263934851 node_paths=PackedStringArray("particles")]
+process_mode = 3
+transform = Transform3D(0.4829629, 0, 0.12940952, 0, 0.5, 0, -0.12940952, 0, 0.4829629, 0, 0, 0)
+visible = false
+script = ExtResource("3_0ls8c")
+particles = NodePath("../GPUParticles3D")
+
+[node name="EvilPiece1" type="MeshInstance3D" parent="DieVisuals" unique_id=1904016302]
+transform = Transform3D(1.0000091, 0, 0, 0, 1.0000095, 0, 0, 0, 1.0000082, 0, 0, 0)
+mesh = ExtResource("4_8k538")
+metadata/velocity = Vector3(0, 0, 0)
+metadata/rot_velocity = Vector3(-5.336921, -28.851711, -5.610337)
+metadata/rot_dir = Vector3(-0.82158923, 0.23435429, 0.5196818)
+
+[node name="EvilPiece2" type="MeshInstance3D" parent="DieVisuals" unique_id=96526775]
+transform = Transform3D(1.0000068, 0, 0, 0, 1.0000066, 0, 0, 0, 1.000007, 0, 0, 0)
+mesh = ExtResource("5_fdqyn")
+metadata/velocity = Vector3(0, 0, 0)
+metadata/rot_velocity = Vector3(-1.2450407, 16.877447, 7.517338)
+metadata/rot_dir = Vector3(-0.7732232, -0.62918, 0.07910952)
+
+[node name="EvilPiece3" type="MeshInstance3D" parent="DieVisuals" unique_id=78437731]
+transform = Transform3D(1.0000132, 0, 0, 0, 1.0000151, 0, 0, 0, 1.0000156, 0, 0, 0)
+mesh = ExtResource("6_8e40k")
+metadata/velocity = Vector3(0, 0, 0)
+metadata/rot_velocity = Vector3(7.244376, -9.305951, 7.4574904)
+metadata/rot_dir = Vector3(0.77937317, 0.5417973, 0.31469533)
+
+[node name="EvilPiece4" type="MeshInstance3D" parent="DieVisuals" unique_id=1451902997]
+transform = Transform3D(1.0000042, 0, 0, 0, 1.0000029, 0, 0, 0, 1.000005, 0, 0, 0)
+mesh = ExtResource("7_f3kr8")
+metadata/velocity = Vector3(0, 0, 0)
+metadata/rot_velocity = Vector3(16.852566, -21.217709, -2.9544475)
+metadata/rot_dir = Vector3(0.69236887, 0.7154818, 0.093333885)
+
+[node name="EvilPiece5" type="MeshInstance3D" parent="DieVisuals" unique_id=1634741036]
+transform = Transform3D(1.0000209, 0, 0, 0, 1.0000229, 0, 0, 0, 1.0000216, 0, 0, 0)
+mesh = ExtResource("8_t5dhy")
+metadata/velocity = Vector3(0, 0, 0)
+metadata/rot_velocity = Vector3(-7.53365, 11.335341, 0.30427697)
+metadata/rot_dir = Vector3(-0.73185354, 0.28374797, -0.61957854)
+
+[node name="GPUParticles3D" type="CPUParticles3D" parent="." unique_id=1043245003]
+process_mode = 3
+emitting = false
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("QuadMesh_f8o3a")
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_mgwmg")
+hue_variation_min = -0.38
+hue_variation_max = 0.66

@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-enum STATES {RUN, JUMP, FASTFALL, SMASH}
+enum STATES {RUN, JUMP, FASTFALL, SMASH, DIED}
 
 @export var jump_velocity : float = 120.0
 @export var jump_gravity : float = 5.0
@@ -32,6 +32,12 @@ var scoob_mul : float = 1.0
 @onready var animation_tree: AnimationTree = $AnimationTree
 var state_machine : AnimationNodeStateMachinePlayback
 
+@export var spring_arm_3d: Node3D
+@export var music: AudioStreamPlayer
+@export var death: AudioStreamPlayer
+@export var hint: Label3D
+@export var mute_hint: Label
+
 var _t : float = 0.0
 var _time_score : float = 0.0
 
@@ -39,19 +45,25 @@ var score : int = 0
 
 var _was_on_floor_last_frame : bool = false
 
+var leaving_floor : bool = false
+
 var smash_target : Node3D
 
 # implement like you hit a wall and it makes you flash red before respawning
-var is_died : bool = true
 var dying : float = 0.0
 
-var state : = STATES.RUN
+var state : = STATES.RUN :
+	set (new):
+		print(new," is teh next state")
+		state = new
 
 func _ready() -> void:
 	if animation_tree.tree_root is AnimationNodeStateMachine:
 		state_machine = animation_tree["parameters/playback"]
 	
 	play_animation("Idle")
+	
+	_was_on_floor_last_frame = true
 	
 
 func _physics_process(delta: float) -> void:
@@ -60,6 +72,23 @@ func _physics_process(delta: float) -> void:
 	# make it I can slam down as the pawn when I'm moving down.
 	
 	if state == STATES.SMASH:
+		return
+	
+	if state == STATES.FASTFALL:
+		smash_check()
+		if state == STATES.SMASH:
+			return
+	
+	if state == STATES.DIED:
+		
+		position = position + velocity * delta
+		velocity = MathUtil.expDecayVec3(velocity, Vector3.ZERO, 1, delta)
+		
+		dying -= delta
+		
+		if dying <= 0:
+			_fully_dead()
+		
 		return
 	
 	if started:
@@ -71,19 +100,24 @@ func _physics_process(delta: float) -> void:
 		velocity.z -= 40.0 * scoob * delta
 		
 		if is_on_floor():
-			if not _was_on_floor_last_frame:
+			if not leaving_floor:
 				
-				if state == STATES.FASTFALL:
-					model.cancel_flash()
+				if not _was_on_floor_last_frame:
+					
+					if state == STATES.FASTFALL:
+						model.cancel_flash()
+					
+					state = STATES.RUN
+					
+					if get_animation() in ["Jump","FastFall"]:
+						play_animation("Land")
 				
-				state = STATES.RUN
-				
-				if get_animation() == "Jump":
-					play_animation("Land")
-			
-			_was_on_floor_last_frame = true
-			coyote = 0.5
+				_was_on_floor_last_frame = true
+				coyote = 0.5
 		else:
+			if leaving_floor:
+				leaving_floor = false
+			
 			_was_on_floor_last_frame = false
 			coyote = maxf(coyote - delta, 0.0)
 	
@@ -93,7 +127,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y -= get_the_gravity() * delta
 	
 	if state == STATES.FASTFALL:
-		velocity.y -= get_the_gravity() * delta * 6
+		velocity.y -= get_the_gravity() * delta * 15
 	
 	velocity.z = velocity.z * 0.97
 	
@@ -122,7 +156,7 @@ func _process(delta: float) -> void:
 			_time_score = 0.0
 	
 	# update the score label
-	score_label.text = "Score : " + "%0*d" % [5, score]
+	score_label.text = "%0*d" % [5, score]
 	# update the shadow
 	shadow.global_position = $RayCast3D.get_collision_point() + Vector3(0,0.01,0)
 	
@@ -135,6 +169,14 @@ func _process(delta: float) -> void:
 		reticle.global_position = bodies[0].global_position
 	else:
 		reticle.hide()
+	
+	var target_x : float
+	
+	if state == STATES.RUN: target_x = -12.0
+	elif state in [STATES.FASTFALL, STATES.JUMP, STATES.SMASH]: target_x = -25.0
+	
+	spring_arm_3d.rotation.x = MathUtil.expDecay(
+		spring_arm_3d.rotation.x, deg_to_rad(target_x), 15, delta)
 
 
 ##  I WANT TO ADD IN BEING ABLE TO SMACH INTO THE FLOOR
@@ -143,9 +185,23 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	
+	if state == STATES.DIED: return
+	
 	# Jump !
 	if event.is_action_pressed("jump"):
 		
+		if not started:
+			
+			hint.hide()
+			mute_hint.hide()
+			if is_instance_valid(music_tween) and music_tween.is_running():
+				music_tween.kill()
+			
+			music_tween = music.create_tween()
+			music_tween.tween_property(music, "pitch_scale", 1.0, 0.1)
+			
+			music.play()
 		started = true
 		
 		
@@ -153,28 +209,52 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not state == STATES.JUMP:
 			if (is_on_floor() or coyote > 0.0):
 				coyote = 0.0
-				velocity.y += jump_gravity
+				velocity.y = jump_gravity
 				
 				play_animation("Jump")
 				
+				leaving_floor = true
+				
 				state = STATES.JUMP
-		else:
+		elif not state == STATES.FASTFALL:
 			state = STATES.FASTFALL
+			play_animation("FastFall")
+			
 			model.flash(Color(0.406, 0.255, 0.5, 0.576), -1)
 	
 	if event.is_action_released("jump"):
-		if not going_down():
-			velocity.y *= 0.25
+		if state == STATES.JUMP:
+			if not going_down():
+				velocity.y *= 0.0
 	
 	
 	if event.is_action_pressed("restart"):
 		died()
 
-func died () -> void:
-	is_died = true
-	dying = 1.0
+var music_tween : Tween
+
+func die () -> void:
+	if state == STATES.SMASH: return
 	
-	_fully_dead()
+	# called by enemies
+	died()
+
+func died () -> void:
+	if state == STATES.DIED: return
+	
+	death.play()
+	dying = 0.25
+	
+	state = STATES.DIED
+	model.flash(Color(1.0, 0.0, 0.0, 1.0), -1)
+	
+	velocity = Vector3(0,10,10)
+	
+	play_animation("Die")
+	
+	music.stop()
+	
+	#_fully_dead()
 
 func _fully_dead () -> void:
 	# parent is the level.
@@ -188,41 +268,59 @@ func restart () -> void:
 	started = false
 	scoob_mul = 2.0
 	
+	coyote = 0.0
+	
 	_time_score = 0.0
 	score = 0
 	
 	velocity = Vector3.ZERO
-	state = STATES.RUN
+	
+	model.cancel_flash()
+	
+	hint.show()
+	mute_hint.show()
 	
 	remote.global_position = target.global_position
+	state = STATES.RUN
 
 func smash_check () -> void:
 	if kill_area.has_overlapping_bodies() and not kill_area.get_overlapping_bodies().is_empty():
-		print(kill_area.has_overlapping_bodies(), " ",kill_area.get_overlapping_bodies())
 		var thing : = kill_area.get_overlapping_bodies()[0]
+		print(thing.name," ",kill_area.has_overlapping_bodies(), " ",kill_area.get_overlapping_bodies())
 		
 		state = STATES.SMASH
 		play_animation("Crush")
 		
 		var tween : = create_tween()
-		tween.tween_property(self, "global_position", thing.global_position, 0.05)
+		tween.tween_property(self, "global_position", thing.global_position+Vector3(0,0.1,0), 0.05)
 		
 		tween.tween_callback(thing.die)
 		await tween.finished
 		
-		scoob = 0.0
 		#scoob_mul = 0.5
 		model.flash(Color(0.488, 0.147, 0.7, 0.576))
 		
 		give_score(thing.get_meta("score", 100))
 		
-		state = STATES.RUN
+		coyote = 0.0
+		
+		if thing.is_in_group("squishy"):
+			velocity = Vector3.UP * 20
+			scoob = 0.5
+			print("Goober")
+			state = STATES.JUMP
+			if is_on_floor():
+				leaving_floor = true
+		else:
+			scoob = 0.0
+			state = STATES.RUN
 		#global_position = thing.global_position
 		
 		return
 
 func give_score (give : int) -> void:
 	score += give
+	#model.flash(Color(0.81, 0.755, 0.259, 0.776))
 
 func going_down () -> bool:
 	if ( (up_direction*velocity).normalized() == up_direction ):
@@ -233,7 +331,7 @@ func going_down () -> bool:
 # Attain which gravity
 func get_the_gravity() -> float:
 	
-	return (fall_gravity if going_down() else jump_gravity)
+	return (fall_gravity)# if going_down() else jump_gravity)
 #
 
 func apply_friction (force : Vector3, friction_value : float, delta : float) -> Vector3:

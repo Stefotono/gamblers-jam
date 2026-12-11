@@ -3,4 +3,4 @@ extends Area3D
 
 
 func _on_body_entered(body: Node3D) -> void:
-	body.give_score(100)
+	body.give_score(50)
