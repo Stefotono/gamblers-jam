@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+enum STATES {RUN, JUMP, FASTFALL, SMASH}
+
 @export var jump_velocity : float = 120.0
 @export var jump_gravity : float = 5.0
 @export var fall_gravity : float = 5.0
@@ -21,6 +23,12 @@ var scoob_mul : float = 1.0
 @onready var kill_area: Area3D = $KillArea
 @onready var shadow: Node3D = $RayCast3D/Shadow
 
+@onready var target: Node3D = $Target
+@onready var remote: RemoteTransform3D = $Target/Remote
+
+@onready var reticle: Sprite3D = $Reticle
+
+@onready var model: Model = $"dino-pawn"
 @onready var animation_tree: AnimationTree = $AnimationTree
 var state_machine : AnimationNodeStateMachinePlayback
 
@@ -30,84 +38,103 @@ var _time_score : float = 0.0
 var score : int = 0
 
 var _was_on_floor_last_frame : bool = false
-var crushing : bool = false
+
+var smash_target : Node3D
+
+# implement like you hit a wall and it makes you flash red before respawning
+var is_died : bool = true
+var dying : float = 0.0
+
+var state : = STATES.RUN
 
 func _ready() -> void:
 	if animation_tree.tree_root is AnimationNodeStateMachine:
 		state_machine = animation_tree["parameters/playback"]
 	
 	play_animation("Idle")
+	
 
 func _physics_process(delta: float) -> void:
 	
 	
 	# make it I can slam down as the pawn when I'm moving down.
 	
-	if Input.is_action_pressed("jump"):
-		if not started:
-			play_animation("Jump")
-		
-		started = true
-		
-		if kill_area.has_overlapping_bodies() and not kill_area.get_overlapping_bodies().is_empty():
-			print(kill_area.has_overlapping_bodies(), " ",kill_area.get_overlapping_bodies())
-			var thing : = kill_area.get_overlapping_bodies()[0]
-			thing.die()
-			
-			crushing = true
-			play_animation("Crush")
-			
-			global_position = thing.global_position
+	if state == STATES.SMASH:
+		return
 	
 	if started:
+		
+		if Input.is_action_pressed("jump"):
+			smash_check ()
+		
 		scoob = clampf(scoob + delta*scoob_mul, 0, 1.0)
 		velocity.z -= 40.0 * scoob * delta
-	
-	if is_on_floor():
 		
-		if not _was_on_floor_last_frame:
-			if crushing:
-				crushing = false
-			else:
-				play_animation("Land")
-		
-		_was_on_floor_last_frame = true
-		coyote = 0.5
-	else:
-		_was_on_floor_last_frame = false
-		coyote = maxf(coyote - delta, 0.0)
+		if is_on_floor():
+			if not _was_on_floor_last_frame:
+				
+				if state == STATES.FASTFALL:
+					model.cancel_flash()
+				
+				state = STATES.RUN
+				
+				if get_animation() == "Jump":
+					play_animation("Land")
+			
+			_was_on_floor_last_frame = true
+			coyote = 0.5
+		else:
+			_was_on_floor_last_frame = false
+			coyote = maxf(coyote - delta, 0.0)
 	
-	if Input.is_action_just_pressed("jump"):
-		if is_on_floor() or coyote > 0.0:
-			coyote = 0.0
-			velocity.y += jump_gravity
+	
 	
 	#if not is_on_floor():
 	velocity.y -= get_the_gravity() * delta
+	
+	if state == STATES.FASTFALL:
+		velocity.y -= get_the_gravity() * delta * 6
+	
 	velocity.z = velocity.z * 0.97
 	
 	if is_on_wall():
 		# we gotta die.
-		# parent is the level.
-		get_parent().restart()
-		restart()
+		died()
 	
 	move_and_slide()
 	
 
 func _process(delta: float) -> void:
 	
+	# update the camera
+	remote.global_position = MathUtil.expDecayVec3(
+		remote.global_position, target.global_position, 10, delta
+	)
+	
+	# hanld ethe _T for visual effects, I rmeoved those
 	_t = wrapf(_t + delta * 20 * velocity.z, 0.0, 360.0)
 	
+	# Handle the score going up as time goes on
 	if started:
 		_time_score = _time_score + delta * 10.0
 		if _time_score > 1.0:
 			score += 1
 			_time_score = 0.0
 	
+	# update the score label
 	score_label.text = "Score : " + "%0*d" % [5, score]
-	
+	# update the shadow
 	shadow.global_position = $RayCast3D.get_collision_point() + Vector3(0,0.01,0)
+	
+	# reticle
+	if kill_area.has_overlapping_bodies():
+		var bodies : = kill_area.get_overlapping_bodies()
+		if bodies.is_empty(): return
+		
+		reticle.show()
+		reticle.global_position = bodies[0].global_position
+	else:
+		reticle.hide()
 
 
 ##  I WANT TO ADD IN BEING ABLE TO SMACH INTO THE FLOOR
@@ -116,17 +143,83 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Jump !
+	if event.is_action_pressed("jump"):
+		
+		started = true
+		
+		
+		
+		if not state == STATES.JUMP:
+			if (is_on_floor() or coyote > 0.0):
+				coyote = 0.0
+				velocity.y += jump_gravity
+				
+				play_animation("Jump")
+				
+				state = STATES.JUMP
+		else:
+			state = STATES.FASTFALL
+			model.flash(Color(0.406, 0.255, 0.5, 0.576), -1)
+	
 	if event.is_action_released("jump"):
 		if not going_down():
 			velocity.y *= 0.25
+	
+	
+	if event.is_action_pressed("restart"):
+		died()
+
+func died () -> void:
+	is_died = true
+	dying = 1.0
+	
+	_fully_dead()
+
+func _fully_dead () -> void:
+	# parent is the level.
+	get_parent().restart()
+	restart()
 
 func restart () -> void:
+	play_animation("Idle")
+	
 	scoob = false
 	started = false
 	scoob_mul = 2.0
 	
 	_time_score = 0.0
 	score = 0
+	
+	velocity = Vector3.ZERO
+	state = STATES.RUN
+	
+	remote.global_position = target.global_position
+
+func smash_check () -> void:
+	if kill_area.has_overlapping_bodies() and not kill_area.get_overlapping_bodies().is_empty():
+		print(kill_area.has_overlapping_bodies(), " ",kill_area.get_overlapping_bodies())
+		var thing : = kill_area.get_overlapping_bodies()[0]
+		
+		state = STATES.SMASH
+		play_animation("Crush")
+		
+		var tween : = create_tween()
+		tween.tween_property(self, "global_position", thing.global_position, 0.05)
+		
+		tween.tween_callback(thing.die)
+		await tween.finished
+		
+		scoob = 0.0
+		#scoob_mul = 0.5
+		model.flash(Color(0.488, 0.147, 0.7, 0.576))
+		
+		give_score(thing.get_meta("score", 100))
+		
+		state = STATES.RUN
+		#global_position = thing.global_position
+		
+		return
 
 func give_score (give : int) -> void:
 	score += give

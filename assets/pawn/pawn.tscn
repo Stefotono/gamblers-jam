@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cynwq1b1ioihd" path="res://assets/pawn/pawn.gd" id="1_gb3fy"]
 [ext_resource type="PackedScene" uid="uid://ncje7i8ihkph" path="res://assets/mesh-data/dino-pawn.glb" id="2_tvvt2"]
+[ext_resource type="Script" uid="uid://ce0jepg6uekpw" path="res://assets/mesh-data/model.gd" id="3_bxps0"]
+[ext_resource type="Texture2D" uid="uid://bx2b6avm670pt" path="res://assets/pawn/reticle.png" id="4_gb3fy"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_f8o3a"]
 height = 1.0
@@ -100,28 +102,17 @@ shape = SubResource("CylinderShape3D_nve5r")
 
 [node name="dino-pawn" parent="." unique_id=1984583548 instance=ExtResource("2_tvvt2")]
 transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 0, 0, 0)
-
-[node name="Skeleton3D" parent="dino-pawn/Armature" parent_id_path=PackedInt32Array(1984583548, 4024653) index="0" unique_id=1059537290]
-bones/1/rotation = Quaternion(0.10142024, 0, 2.2519817e-17, 0.99484366)
-bones/2/rotation = Quaternion(-0.06636548, 0.17395717, 0.06161208, 0.9805807)
-bones/3/position = Vector3(0.5670765, 0.38879204, 0.3751868)
-bones/3/rotation = Quaternion(0.7071068, -1.14955384e-07, -1.0491258e-07, 0.7071068)
-bones/4/position = Vector3(-0.5670766, -0.27915567, 0.37481135)
-bones/4/rotation = Quaternion(0.7071068, 1.186597e-07, 1.1833043e-07, 0.7071068)
-bones/5/rotation = Quaternion(-0.047332905, -1.340279e-08, 3.787745e-09, 0.99887925)
-bones/5/scale = Vector3(1, 0.99999994, 0.99999994)
-bones/6/rotation = Quaternion(1.5133994e-09, 1.2665986e-07, 5.820726e-11, 1)
-bones/6/scale = Vector3(0.99999994, 1, 0.99999994)
-
-[node name="Arm_l" parent="dino-pawn/Armature/Skeleton3D" index="0" unique_id=409872121]
-transform = Transform3D(0.9318858, 0.33298028, 0.14392045, 0.16622476, -0.039333332, -0.9853031, -0.3224256, 0.9421131, -0.09200372, 0.59742504, 1.947944, 0.40941578)
-
-[node name="Arm_r" parent="dino-pawn/Armature/Skeleton3D" index="1" unique_id=1327768718]
-transform = Transform3D(0.93188566, 0.33298028, 0.14392105, 0.1662254, -0.03933333, -0.985303, -0.32242554, 0.9421131, -0.09200393, -0.3634695, 1.1013032, 0.7132883)
+script = ExtResource("3_bxps0")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=429888533]
 root_node = NodePath("../dino-pawn")
 tree_root = SubResource("AnimationNodeStateMachine_f8o3a")
 anim_player = NodePath("../dino-pawn/AnimationPlayer")
+
+[node name="Reticle" type="Sprite3D" parent="." unique_id=1537556324]
+visible = false
+billboard = 1
+no_depth_test = true
+texture = ExtResource("4_gb3fy")
 
 [editable path="dino-pawn"]
