@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://yh8xbv4r45qu"
 path.s3tc="res://.godot/imported/pawn-2.png-5d03de59c4e000f78a5544a2203f2d0e.s3tc.ctex"
+path.etc2="res://.godot/imported/pawn-2.png-5d03de59c4e000f78a5544a2203f2d0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/pawn/pawn-2.png"
-dest_files=["res://.godot/imported/pawn-2.png-5d03de59c4e000f78a5544a2203f2d0e.s3tc.ctex"]
+dest_files=["res://.godot/imported/pawn-2.png-5d03de59c4e000f78a5544a2203f2d0e.s3tc.ctex", "res://.godot/imported/pawn-2.png-5d03de59c4e000f78a5544a2203f2d0e.etc2.ctex"]
 
 [params]
 

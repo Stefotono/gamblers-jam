@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmaf3r1aj8kaj"
 path.s3tc="res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.s3tc.ctex"
+path.etc2="res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/Dino.png"
-dest_files=["res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.s3tc.ctex"]
+dest_files=["res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.s3tc.ctex", "res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.etc2.ctex"]
 
 [params]
 

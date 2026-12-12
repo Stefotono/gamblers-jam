@@ -1,0 +1,50 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://csbvbjdgypl4u"]
+
+[ext_resource type="Shader" uid="uid://dw5oumf7uirea" path="res://addons/BinBunAssets/BinbunWater/src/shader/water_toon.gdshader" id="1_tadhb"]
+[ext_resource type="Texture2D" uid="uid://b5rlyseiwtmq6" path="res://addons/BinBunAssets/BinbunWater/src/texture/foam/foam_texture_05.tres" id="2_d15nt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5dyv5"]
+noise_type = 2
+frequency = 0.02
+fractal_octaves = 2
+domain_warp_enabled = true
+domain_warp_amplitude = 50.0
+domain_warp_frequency = 0.01
+domain_warp_fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hbp7v"]
+noise = SubResource("FastNoiseLite_5dyv5")
+seamless = true
+invert = true
+as_normal_map = true
+seamless_blend_skirt = 0.2
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tadhb")
+shader_parameter/surface_color = Color(1.8243446, 0.13571185, 0, 1)
+shader_parameter/depth_color = Color(0.02, 0.0020000003, 0.0074000037, 1)
+shader_parameter/foam_color = Color(1, 0.61733335, 0.18, 1)
+shader_parameter/depth_size = 12.0
+shader_parameter/surface_roughness = 0.97999997809504
+shader_parameter/foam_roughness = 0.0
+shader_parameter/wave_texture = ExtResource("2_d15nt")
+shader_parameter/wave_normal_texture = SubResource("NoiseTexture2D_hbp7v")
+shader_parameter/wave_softness = 1.60000002384192
+shader_parameter/wave_scale = Vector2(0.085, 0.085)
+shader_parameter/wave_layer_scale = Vector2(-0.335, 0.355)
+shader_parameter/wave_highlight = 0.5
+shader_parameter/wave_velocity = Vector2(0.02, 0.02)
+shader_parameter/foam_texture = ExtResource("2_d15nt")
+shader_parameter/edge_foam_depth_size = 1.0
+shader_parameter/wave_foam_amount = 0.5999999865888
+shader_parameter/foam_start = 0.0
+shader_parameter/foam_end = 0.90000001341108
+shader_parameter/foam_exponent = 0.3
+shader_parameter/refraction_amount = 0.5
+shader_parameter/refraction_exponent = 0.5
+shader_parameter/displacement_amount = 0.3
+shader_parameter/diffuse_steps = 12.0
+shader_parameter/diffuse_smoothness = 0.2
+shader_parameter/specular_steps = 12.0
+shader_parameter/specular_smoothness = 0.33999999240032

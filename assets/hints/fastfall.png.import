@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dt0gm7cifq8cm"
 path.s3tc="res://.godot/imported/fastfall.png-66885185744077e1c67dfeff9a087f25.s3tc.ctex"
+path.etc2="res://.godot/imported/fastfall.png-66885185744077e1c67dfeff9a087f25.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/hints/fastfall.png"
-dest_files=["res://.godot/imported/fastfall.png-66885185744077e1c67dfeff9a087f25.s3tc.ctex"]
+dest_files=["res://.godot/imported/fastfall.png-66885185744077e1c67dfeff9a087f25.s3tc.ctex", "res://.godot/imported/fastfall.png-66885185744077e1c67dfeff9a087f25.etc2.ctex"]
 
 [params]
 

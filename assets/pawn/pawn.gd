@@ -36,6 +36,8 @@ var state_machine : AnimationNodeStateMachinePlayback
 @export var music: AudioStreamPlayer
 @export var death: AudioStreamPlayer
 @export var mute_hint: Label
+@onready var land: AudioStreamPlayer = $Land
+@onready var smash: AudioStreamPlayer = $Smash
 
 var _t : float = 0.0
 var _time_score : float = 0.0
@@ -55,6 +57,11 @@ var state : = STATES.RUN :
 	set (new):
 		print(new," is teh next state")
 		state = new
+		
+		if state == STATES.RUN:
+			land.play()
+		
+		
 
 func _ready() -> void:
 	if animation_tree.tree_root is AnimationNodeStateMachine:
@@ -202,15 +209,17 @@ func _process(delta: float) -> void:
 	var target_pos_x : float = -1.2
 	
 	if state == STATES.RUN: target_x = -12.0
-	elif state in [STATES.FASTFALL, STATES.JUMP, STATES.SMASH]: target_x = -25.0
+	elif state in [STATES.FASTFALL, STATES.JUMP, STATES.SMASH]:
+		target_pos_x = 1.5
+		target_x = -45.0
 	elif state == STATES.SLIME_JUMP:
 		target_pos_x = 1.5
-		target_x = -35.0
+		target_x = -45.0
 	
 	target.position.x = MathUtil.expDecay(
 		target.position.x, target_pos_x, 15, delta)
 	spring_arm_3d.rotation.x = MathUtil.expDecay(
-		spring_arm_3d.rotation.x, deg_to_rad(target_x), 15, delta)
+		spring_arm_3d.rotation.x, deg_to_rad(target_x), 5, delta)
 
 
 ##  I WANT TO ADD IN BEING ABLE TO SMACH INTO THE FLOOR
@@ -279,6 +288,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			mute_hint.text = "Music Not Muted !"
 			music.volume_db = 0
 		death.volume_db = music.volume_db
+		land.volume_db = music.volume_db
+		smash.volume_db = music.volume_db
 		
 
 var music_tween : Tween
@@ -339,6 +350,7 @@ func smash_check () -> void:
 		
 		state = STATES.SMASH
 		play_animation("Crush")
+		smash.play()
 		
 		var tween : = create_tween()
 		tween.tween_property(self, "global_position", thing.global_position+Vector3(0,0.1,0), 0.05)

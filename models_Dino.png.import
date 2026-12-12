@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://m3gfgs1b17sw"
 path.s3tc="res://.godot/imported/models_Dino.png-68aef5518b96a08a39214a56631c29d4.s3tc.ctex"
+path.etc2="res://.godot/imported/models_Dino.png-68aef5518b96a08a39214a56631c29d4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models_Dino.png"
-dest_files=["res://.godot/imported/models_Dino.png-68aef5518b96a08a39214a56631c29d4.s3tc.ctex"]
+dest_files=["res://.godot/imported/models_Dino.png-68aef5518b96a08a39214a56631c29d4.s3tc.ctex", "res://.godot/imported/models_Dino.png-68aef5518b96a08a39214a56631c29d4.etc2.ctex"]
 
 [params]
 

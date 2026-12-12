@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx2b6avm670pt"
 path.s3tc="res://.godot/imported/reticle.png-74be9ff8a34e5355f69d565a1295cb5e.s3tc.ctex"
+path.etc2="res://.godot/imported/reticle.png-74be9ff8a34e5355f69d565a1295cb5e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/pawn/reticle.png"
-dest_files=["res://.godot/imported/reticle.png-74be9ff8a34e5355f69d565a1295cb5e.s3tc.ctex"]
+dest_files=["res://.godot/imported/reticle.png-74be9ff8a34e5355f69d565a1295cb5e.s3tc.ctex", "res://.godot/imported/reticle.png-74be9ff8a34e5355f69d565a1295cb5e.etc2.ctex"]
 
 [params]
 

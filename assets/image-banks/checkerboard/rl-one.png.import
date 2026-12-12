@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://1aw0i7a12lnj"
 path.s3tc="res://.godot/imported/rl-one.png-a17273b8d487887a280f2a192d9d1240.s3tc.ctex"
+path.etc2="res://.godot/imported/rl-one.png-a17273b8d487887a280f2a192d9d1240.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/image-banks/checkerboard/rl-one.png"
-dest_files=["res://.godot/imported/rl-one.png-a17273b8d487887a280f2a192d9d1240.s3tc.ctex"]
+dest_files=["res://.godot/imported/rl-one.png-a17273b8d487887a280f2a192d9d1240.s3tc.ctex", "res://.godot/imported/rl-one.png-a17273b8d487887a280f2a192d9d1240.etc2.ctex"]
 
 [params]
 
