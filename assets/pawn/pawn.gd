@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-enum STATES {RUN, JUMP, FASTFALL, SMASH, DIED}
+enum STATES {RUN, JUMP, FASTFALL, SMASH, DIED, SLIME_JUMP}
 
 @export var jump_velocity : float = 120.0
 @export var jump_gravity : float = 5.0
@@ -35,7 +35,6 @@ var state_machine : AnimationNodeStateMachinePlayback
 @export var spring_arm_3d: Node3D
 @export var music: AudioStreamPlayer
 @export var death: AudioStreamPlayer
-@export var hint: Label3D
 @export var mute_hint: Label
 
 var _t : float = 0.0
@@ -91,10 +90,39 @@ func _physics_process(delta: float) -> void:
 		
 		return
 	
-	if started:
+	if state == STATES.SLIME_JUMP:
 		
-		if Input.is_action_pressed("jump"):
-			smash_check ()
+		velocity.y -= get_the_gravity() * delta
+		
+		velocity.z -= 40.0 * scoob * delta
+		velocity.z = velocity.z * 0.97
+		
+		if is_on_wall():
+			# we gotta die.
+			died()
+		
+		if is_on_floor():
+			if not leaving_floor:
+				
+				if not _was_on_floor_last_frame:
+					
+					state = STATES.RUN
+					play_animation("Land")
+				
+				_was_on_floor_last_frame = true
+				coyote = 0.5
+		else:
+			if leaving_floor:
+				leaving_floor = false
+			
+			_was_on_floor_last_frame = false
+			coyote = maxf(coyote - delta, 0.0)
+		
+		move_and_slide()
+		
+		return
+	
+	if started:
 		
 		scoob = clampf(scoob + delta*scoob_mul, 0, 1.0)
 		velocity.z -= 40.0 * scoob * delta
@@ -171,10 +199,16 @@ func _process(delta: float) -> void:
 		reticle.hide()
 	
 	var target_x : float
+	var target_pos_x : float = -1.2
 	
 	if state == STATES.RUN: target_x = -12.0
 	elif state in [STATES.FASTFALL, STATES.JUMP, STATES.SMASH]: target_x = -25.0
+	elif state == STATES.SLIME_JUMP:
+		target_pos_x = 1.5
+		target_x = -35.0
 	
+	target.position.x = MathUtil.expDecay(
+		target.position.x, target_pos_x, 15, delta)
 	spring_arm_3d.rotation.x = MathUtil.expDecay(
 		spring_arm_3d.rotation.x, deg_to_rad(target_x), 15, delta)
 
@@ -193,7 +227,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		if not started:
 			
-			hint.hide()
 			mute_hint.hide()
 			if is_instance_valid(music_tween) and music_tween.is_running():
 				music_tween.kill()
@@ -206,7 +239,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		
 		
-		if not state == STATES.JUMP:
+		if not (state == STATES.JUMP):
 			if (is_on_floor() or coyote > 0.0):
 				coyote = 0.0
 				velocity.y = jump_gravity
@@ -216,7 +249,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				leaving_floor = true
 				
 				state = STATES.JUMP
+		
 		elif not state == STATES.FASTFALL:
+			state = STATES.FASTFALL
+			play_animation("FastFall")
+			
+			model.flash(Color(0.406, 0.255, 0.5, 0.576), -1)
+		
+		if state == STATES.SLIME_JUMP:
 			state = STATES.FASTFALL
 			play_animation("FastFall")
 			
@@ -230,6 +270,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("restart"):
 		died()
+	
+	if event.is_action_pressed("mute_music"):
+		if music.volume_db == 0:
+			mute_hint.text = "Muted Music !"
+			music.volume_db = -80
+		else:
+			mute_hint.text = "Music Not Muted !"
+			music.volume_db = 0
+		death.volume_db = music.volume_db
+		
 
 var music_tween : Tween
 
@@ -277,7 +327,6 @@ func restart () -> void:
 	
 	model.cancel_flash()
 	
-	hint.show()
 	mute_hint.show()
 	
 	remote.global_position = target.global_position
@@ -306,11 +355,11 @@ func smash_check () -> void:
 		
 		if thing.is_in_group("squishy"):
 			velocity = Vector3.UP * 20
-			scoob = 0.5
+			scoob = 0.9
 			print("Goober")
-			state = STATES.JUMP
-			if is_on_floor():
-				leaving_floor = true
+			state = STATES.SLIME_JUMP
+			play_animation("Jump")
+			leaving_floor = true
 		else:
 			scoob = 0.0
 			state = STATES.RUN
