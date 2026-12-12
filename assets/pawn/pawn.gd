@@ -373,6 +373,7 @@ func smash_check () -> void:
 			play_animation("Jump")
 			leaving_floor = true
 		else:
+			velocity -= Vector3.UP * 20
 			scoob = 0.0
 			state = STATES.RUN
 		#global_position = thing.global_position
