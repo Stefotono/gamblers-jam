@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/T_Cube_Grid.png-5caade139f91f8836a2705f7128b9
 
 [params]
 
-compress/mode=0
+compress/mode=4
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

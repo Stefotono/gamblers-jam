@@ -3,11 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cykqgxexmgx1"
-path.s3tc="res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.s3tc.ctex"
-path.etc2="res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.etc2.ctex"
+path="res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
 "md5": "4fbcec6babe9707709a70999cade0b03"
@@ -16,11 +14,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models_T_Cube_3.png"
-dest_files=["res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.s3tc.ctex", "res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.etc2.ctex"]
+dest_files=["res://.godot/imported/models_T_Cube_3.png-a2bf10c60626ef080c71fa614ca92977.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=4
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

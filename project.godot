@@ -27,6 +27,7 @@ ControllerIcons="*uid://3ckggt2a62fi"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 

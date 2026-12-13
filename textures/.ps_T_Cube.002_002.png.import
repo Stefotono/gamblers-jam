@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/.ps_T_Cube.002_002.png-d2fa8c71b128fe3dfac4f9
 
 [params]
 
-compress/mode=0
+compress/mode=4
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

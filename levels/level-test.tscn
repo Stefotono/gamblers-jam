@@ -10,7 +10,6 @@
 [ext_resource type="FontFile" uid="uid://cqbex0xn2bu65" path="res://assets/RubikSprayPaint-Regular.ttf" id="5_gx88e"]
 [ext_resource type="AudioStream" uid="uid://c3k7etel62v23" path="res://assets/pawn/land-0.ogg" id="5_nvdum"]
 [ext_resource type="Material" uid="uid://csbvbjdgypl4u" path="res://addons/BinBunAssets/BinbunWater/src/material/water_toon/water_toon_05.tres" id="6_2e8dp"]
-[ext_resource type="Texture2D" uid="uid://1aw0i7a12lnj" path="res://assets/image-banks/checkerboard/rl-one.png" id="6_jlkp5"]
 [ext_resource type="Material" uid="uid://bkilk0c55yego" path="res://assets/checkerboard.tres" id="6_rn8fc"]
 [ext_resource type="AudioStream" uid="uid://bpog67crvbufu" path="res://assets/pawn/land-1.ogg" id="6_tob6f"]
 [ext_resource type="Material" uid="uid://fesn1kpmw7m7" path="res://assets/checkerboard-darker.tres" id="7_dyk81"]
@@ -2285,9 +2284,11 @@ positions = PackedVector3Array(-3, -1, -8.5, 3, -1, -8.5, 3, -1, 2.5, -3, -1, 2.
 faces = Array[ExtResource("3_jlkp5")]([SubResource("Resource_5pcy8"), SubResource("Resource_1tc8v"), SubResource("Resource_yqxqx"), SubResource("Resource_xod3s"), SubResource("Resource_c621q"), SubResource("Resource_xyqaw")])
 material_slots = Array[Material]([ExtResource("6_rn8fc")])
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7semp"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlkp5"]
 albedo_color = Color(0.4292, 0.2784, 0.58, 1)
-albedo_texture = ExtResource("6_jlkp5")
+albedo_texture = SubResource("CompressedTexture2D_7semp")
 uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_offset = Vector3(0.5, -0.5, 0)
 uv1_triplanar = true

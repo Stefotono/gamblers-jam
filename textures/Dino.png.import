@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmaf3r1aj8kaj"
-path.s3tc="res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.s3tc.ctex"
-path.etc2="res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.etc2.ctex"
+path="res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://textures/Dino.png"
-dest_files=["res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.s3tc.ctex", "res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.etc2.ctex"]
+dest_files=["res://.godot/imported/Dino.png-5cd81b2c28793bfb27fe660db9ee3a3b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=4
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
